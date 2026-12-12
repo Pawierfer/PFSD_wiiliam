@@ -1,0 +1,71 @@
+// =====================================================================
+//  tang_primer_25k.cst
+//  Restricciones de pines para vending_top en la Sipeed Tang Primer
+//  25K Dock. Los nombres de pin (J11, F7, K8, etc.) fueron leidos de
+//  la serigrafia de TU tarjeta (foto que enviaste). IMPORTANTE:
+//
+//   1) Verifica cada pin en el FloorPlanner de Gowin IDE antes de
+//      compilar (Project -> Floorplanner), porque distintas
+//      revisiones de la tarjeta pueden variar levemente.
+//   2) La Tang Primer 25K Dock NO trae un oscilador de reloj visible
+//      en la foto que compartiste. Tienes 2 opciones para "clk":
+//        a) Generar un reloj interno con el IP Core Generator de
+//           Gowin (IP Core Generator -> BSRAM/Oscillator) y usar la
+//           señal que genera ese IP en vez del pin "clk" de abajo.
+//        b) Si tienes un oscilador externo en un PMOD, conéctalo al
+//           pin K7 (dejado libre para eso) y descomenta esa línea.
+// =====================================================================
+
+// ---- Botones (parte superior de la tarjeta, fila 1) ----
+IO_LOC  "btn_c5"   J11;
+IO_PORT "btn_c5"   PULL_MODE=UP;
+
+IO_LOC  "btn_c10"  F7;
+IO_PORT "btn_c10"  PULL_MODE=UP;
+
+IO_LOC  "btn_sel"  J8;
+IO_PORT "btn_sel"  PULL_MODE=UP;
+
+IO_LOC  "btn_can"  L9;
+IO_PORT "btn_can"  PULL_MODE=UP;
+
+IO_LOC  "rst_n"    L10;
+IO_PORT "rst_n"    PULL_MODE=UP;
+
+// ---- Reloj externo opcional (descomentar si lo usas) ----
+// IO_LOC  "clk"      K7;
+// IO_PORT "clk"      IO_TYPE=LVCMOS33;
+
+// ---- LEDs (fila 2 de la tarjeta) ----
+IO_LOC  "led_idle"      J10;
+IO_PORT "led_idle"      IO_TYPE=LVCMOS33 DRIVE=8;
+
+IO_LOC  "led_ready"     F6;
+IO_PORT "led_ready"     IO_TYPE=LVCMOS33 DRIVE=8;
+
+IO_LOC  "led_dispense"  K8;
+IO_PORT "led_dispense"  IO_TYPE=LVCMOS33 DRIVE=8;
+
+IO_LOC  "led_change"    K9;
+IO_PORT "led_change"    IO_TYPE=LVCMOS33 DRIVE=8;
+
+// ---- Display de 7 segmentos, ANODO COMUN (seg[6:0] = g,f,e,d,c,b,a) ----
+// El pin comun (anodo) del display va a 3V3. Cada segmento (cátodo)
+// se conecta a su pin del FPGA a traves de una resistencia en serie
+// (220-330 ohm). El modulo vending_top ya invierte la señal con
+// compuertas NOT para que el pin quede en "0" cuando el segmento debe
+// encender (ver README, seccion "Display de anodo comun").
+IO_LOC  "seg[0]"  G4;   // a
+IO_LOC  "seg[1]"  J1;   // b
+IO_LOC  "seg[2]"  E3;   // c
+IO_LOC  "seg[3]"  E1;   // d
+IO_LOC  "seg[4]"  F2;   // e
+IO_LOC  "seg[5]"  B2;   // f
+IO_LOC  "seg[6]"  L4;   // g
+IO_PORT "seg[0]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "seg[1]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "seg[2]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "seg[3]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "seg[4]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "seg[5]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_PORT "seg[6]" IO_TYPE=LVCMOS33 DRIVE=8;
